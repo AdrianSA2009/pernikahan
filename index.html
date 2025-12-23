@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Romeo & Juliet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepNavy: '#1B263B',
+                        mutedGold: '#C5A059',
+                        darkGrey: '#2C3E50',
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        .text-shadow-gold {
+            text-shadow: 2px 2px 4px rgba(197, 160, 89, 0.3);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Style tambahan untuk Active State Navigation */
+        .nav-link.active {
+            color: #C5A059; /* mutedGold */
+            font-weight: bold;
+        }
+        .nav-link.active i {
+            transform: translateY(-2px);
+        }
+        /* Smooth underline animation */
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #C5A059;
+            transition: width .3s;
+            margin: auto;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+        /* Mobile adjustment for underline (hide it) */
+        @media (max-width: 768px) {
+            .nav-link.active::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body 
+    class="bg-white text-darkGrey font-sans antialiased overflow-x-hidden"
+    x-data="{ activeSection: 'hero' }"
+    x-init="
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    activeSection = entry.target.id;
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+    "
+>
+
+    <nav class="fixed z-50 w-full transition-all duration-300 md:top-0 bottom-0 md:bottom-auto bg-deepNavy/95 backdrop-blur-md border-t-2 md:border-b-2 md:border-t-0 border-mutedGold shadow-lg">
+        <div class="container mx-auto px-6 py-3 md:py-4">
+            <div class="flex justify-between items-center md:flex-row flex-col">
+                <div class="hidden md:block text-mutedGold font-script text-3xl font-bold">
+                    R & J
+                </div>
+
+                <ul class="flex justify-around w-full md:w-auto md:space-x-10 text-white text-sm md:text-base font-serif tracking-widest uppercase">
+                    <li>
+                        <a href="#hero" class="nav-link hover:text-mutedGold transition-all duration-300 flex flex-col items-center md:block pb-1"
+                           :class="{ 'active': activeSection === 'hero' }">
+                            <span class="md:hidden text-lg mb-1"><i class="fas fa-home"></i></span>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#couple" class="nav-link hover:text-mutedGold transition-all duration-300 flex flex-col items-center md:block pb-1"
+                           :class="{ 'active': activeSection === 'couple' }">
+                            <span class="md:hidden text-lg mb-1"><i class="fas fa-heart"></i></span>
+                            <span>Couple</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#event" class="nav-link hover:text-mutedGold transition-all duration-300 flex flex-col items-center md:block pb-1"
+                           :class="{ 'active': activeSection === 'event' }">
+                            <span class="md:hidden text-lg mb-1"><i class="fas fa-calendar-alt"></i></span>
+                            <span>Event</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#message" class="nav-link hover:text-mutedGold transition-all duration-300 flex flex-col items-center md:block pb-1"
+                           :class="{ 'active': activeSection === 'message' }">
+                            <span class="md:hidden text-lg mb-1"><i class="fas fa-envelope-open-text"></i></span>
+                            <span>Wishes</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative h-screen flex flex-col justify-center items-center text-center bg-deepNavy overflow-hidden px-4">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-deepNavy via-transparent to-deepNavy opacity-80"></div>
+
+        <div class="relative z-10 hero-content opacity-0 translate-y-10">
+            <p class="text-mutedGold font-serif tracking-[0.2em] uppercase mb-4 text-sm md:text-base">The Wedding of</p>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-script text-white mb-6 text-shadow-gold">
+                Romeo <span class="text-mutedGold">&</span> Juliet
+            </h1>
+            <p class="text-white/80 font-sans mb-10 flex items-center justify-center gap-2">
+                <i class="far fa-calendar text-mutedGold"></i> Sabtu, 14 Februari 2026
+            </p>
+
+            <div x-data="countdown('2026-02-14')" x-init="start()" class="flex justify-center gap-4 md:gap-8 text-white">
+                <div class="flex flex-col items-center p-3 border border-mutedGold rounded bg-deepNavy/50 backdrop-blur w-20 md:w-24">
+                    <span class="text-2xl md:text-4xl font-serif font-bold text-mutedGold" x-text="days">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1">Hari</span>
+                </div>
+                <div class="flex flex-col items-center p-3 border border-mutedGold rounded bg-deepNavy/50 backdrop-blur w-20 md:w-24">
+                    <span class="text-2xl md:text-4xl font-serif font-bold text-mutedGold" x-text="hours">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1">Jam</span>
+                </div>
+                <div class="flex flex-col items-center p-3 border border-mutedGold rounded bg-deepNavy/50 backdrop-blur w-20 md:w-24">
+                    <span class="text-2xl md:text-4xl font-serif font-bold text-mutedGold" x-text="minutes">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1">Menit</span>
+                </div>
+                <div class="flex flex-col items-center p-3 border border-mutedGold rounded bg-deepNavy/50 backdrop-blur w-20 md:w-24">
+                    <span class="text-2xl md:text-4xl font-serif font-bold text-mutedGold" x-text="seconds">00</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="couple" class="py-20 md:py-32 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 section-title opacity-0">
+                <h2 class="text-4xl md:text-5xl font-serif text-deepNavy mb-3">Mempelai</h2>
+                <div class="flex items-center justify-center gap-2">
+                    <div class="w-12 h-[2px] bg-mutedGold"></div>
+                    <i class="fas fa-heart text-mutedGold text-sm"></i>
+                    <div class="w-12 h-[2px] bg-mutedGold"></div>
+                </div>
+                <p class="mt-4 text-darkGrey italic">Maha suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-20">
+                
+                <div class="groom-card opacity-0 -translate-x-20 text-center max-w-sm">
+                    <div class="relative mb-6 group cursor-pointer">
+                        <div class="absolute inset-0 border-2 border-mutedGold rounded-full transform rotate-6 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105"></div>
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Romeo" class="w-64 h-64 object-cover rounded-full border-4 border-white shadow-xl relative z-10 grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute -bottom-2 -right-2 z-20 bg-deepNavy text-mutedGold w-10 h-10 flex items-center justify-center rounded-full shadow-lg border-2 border-white">
+                            <i class="fas fa-mars"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-script text-deepNavy mb-2">Romeo Montague</h3>
+                    <p class="text-mutedGold font-bold mb-2">Putra Pertama</p>
+                    <p class="text-sm text-darkGrey flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt text-mutedGold"></i> Verona, 1 Januari 1998</p>
+                    <p class="text-sm text-darkGrey mt-2">Putra dari Bpk. Montague & Ibu Montague</p>
+                    <div class="mt-3 text-mutedGold text-lg">
+                        <a href="#" class="hover:text-deepNavy transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="hidden md:block text-mutedGold text-6xl font-script">&</div>
+
+                <div class="bride-card opacity-0 translate-x-20 text-center max-w-sm">
+                    <div class="relative mb-6 group cursor-pointer">
+                        <div class="absolute inset-0 border-2 border-mutedGold rounded-full transform -rotate-6 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105"></div>
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Juliet" class="w-64 h-64 object-cover rounded-full border-4 border-white shadow-xl relative z-10 grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute -bottom-2 -right-2 z-20 bg-mutedGold text-deepNavy w-10 h-10 flex items-center justify-center rounded-full shadow-lg border-2 border-white">
+                            <i class="fas fa-venus"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-script text-deepNavy mb-2">Juliet Capulet</h3>
+                    <p class="text-mutedGold font-bold mb-2">Putri Kedua</p>
+                    <p class="text-sm text-darkGrey flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt text-mutedGold"></i> Verona, 14 Februari 2000</p>
+                    <p class="text-sm text-darkGrey mt-2">Putri dari Bpk. Capulet & Ibu Capulet</p>
+                    <div class="mt-3 text-mutedGold text-lg">
+                        <a href="#" class="hover:text-deepNavy transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="event" class="py-20 bg-deepNavy text-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/2 event-text opacity-0">
+                    <h2 class="text-4xl md:text-5xl font-serif text-mutedGold mb-6">Waktu & Tempat</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-mutedGold rounded-full flex items-center justify-center text-deepNavy text-xl">
+                                <i class="fas fa-signature"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-1 text-white">Akad Nikah</h3>
+                                <div class="text-gray-300 flex items-center gap-2">
+                                    <i class="far fa-clock text-mutedGold text-sm"></i> 08:00 - 10:00 WIB
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-mutedGold rounded-full flex items-center justify-center text-deepNavy text-xl">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-1 text-white">Resepsi</h3>
+                                <div class="text-gray-300 flex items-center gap-2">
+                                    <i class="far fa-clock text-mutedGold text-sm"></i> 11:00 - Selesai
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10">
+                            <p class="text-lg font-bold text-mutedGold mb-2 flex items-center gap-2">
+                                <i class="fas fa-map-marked-alt"></i> Lokasi:
+                            </p>
+                            <p class="text-gray-300 leading-relaxed pl-7">
+                                Grand Ballroom Hotel Verona<br>
+                                Jl. Sudirman No. 123, Jakarta Selatan<br>
+                                DKI Jakarta, Indonesia
+                            </p>
+                            <a href="https://goo.gl/maps" target="_blank" class="inline-flex items-center gap-2 mt-6 px-8 py-3 border border-mutedGold text-mutedGold hover:bg-mutedGold hover:text-deepNavy transition-colors rounded-full font-serif text-sm tracking-widest uppercase group">
+                                <span>Lihat Google Maps</span>
+                                <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 h-96 bg-gray-300 rounded-lg overflow-hidden shadow-2xl border-4 border-mutedGold event-map opacity-0 scale-90 relative">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.452627993077!2d106.81666631476906!3d-6.203875995498888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6a61b369c57%3A0xc3f8e5b61405e6b!2sJakarta!5e0!3m2!1sen!2sid!4v1629871234567!5m2!1sen!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="message" class="py-20 md:py-32 bg-[#F9F9F9] relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#1B263B 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="container mx-auto px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif text-deepNavy">Guest Book</h2>
+                <div class="flex items-center justify-center gap-3 mt-3">
+                    <div class="h-[1px] w-12 bg-mutedGold"></div>
+                    <i class="fas fa-feather-alt text-mutedGold"></i>
+                    <div class="h-[1px] w-12 bg-mutedGold"></div>
+                </div>
+                <p class="text-darkGrey/70 mt-4 font-sans">Kirimkan doa & ucapan hangat untuk kami.</p>
+            </div>
+
+            <div class="bg-white p-8 md:p-12 rounded-xl shadow-2xl border-4 border-double border-mutedGold/30 message-form opacity-0 translate-y-10 relative">
+                
+                <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-mutedGold"></div>
+                <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-mutedGold"></div>
+                <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-mutedGold"></div>
+                <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-mutedGold"></div>
+
+                <form class="space-y-8 relative z-10 mt-2" @submit.prevent="alert('Terima kasih! Pesan Anda telah terkirim.')">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        
+                        <div class="group relative">
+                            <label class="block text-deepNavy font-bold mb-2 text-xs uppercase tracking-widest ml-1">Nama Anda</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-mutedGold/60 group-focus-within:text-deepNavy transition-colors duration-300"></i>
+                                </div>
+                                <input type="text" 
+                                    class="w-full pl-12 pr-4 py-4 bg-[#FDFBF7] border border-gray-200 rounded-lg focus:border-mutedGold focus:ring-1 focus:ring-mutedGold/50 outline-none transition-all duration-300 text-deepNavy placeholder-gray-400 font-serif" 
+                                    placeholder="Nama Lengkap">
+                            </div>
+                        </div>
+
+                        <div class="group relative" x-data="{ selected: 'Hadir' }">
+                            <label class="block text-deepNavy font-bold mb-3 text-xs uppercase tracking-widest ml-1">Konfirmasi Kehadiran</label>
+                                                
+                            <input type="hidden" name="kehadiran" :value="selected">
+                                                
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div @click="selected = 'Hadir'" 
+                                     class="cursor-pointer border rounded-lg p-3 text-center transition-all duration-300 relative overflow-hidden"
+                                     :class="selected === 'Hadir' ? 'bg-deepNavy border-deepNavy text-white shadow-lg transform -translate-y-1' : 'bg-[#FDFBF7] border-gray-200 text-gray-500 hover:border-mutedGold'">
+                                    <div class="text-xl mb-1"><i class="fas fa-check-circle" :class="selected === 'Hadir' ? 'text-mutedGold' : 'text-gray-300'"></i></div>
+                                    <span class="text-sm font-serif font-bold">Hadir</span>
+                                </div>
+                            
+                                <div @click="selected = 'Maaf, tidak bisa hadir'" 
+                                     class="cursor-pointer border rounded-lg p-3 text-center transition-all duration-300 relative overflow-hidden"
+                                     :class="selected === 'Maaf, tidak bisa hadir' ? 'bg-deepNavy border-deepNavy text-white shadow-lg transform -translate-y-1' : 'bg-[#FDFBF7] border-gray-200 text-gray-500 hover:border-mutedGold'">
+                                    <div class="text-xl mb-1"><i class="fas fa-times-circle" :class="selected === 'Maaf, tidak bisa hadir' ? 'text-mutedGold' : 'text-gray-300'"></i></div>
+                                    <span class="text-sm font-serif font-bold">Maaf</span>
+                                </div>
+                            
+                                <div @click="selected = 'Masih ragu'" 
+                                     class="cursor-pointer border rounded-lg p-3 text-center transition-all duration-300 relative overflow-hidden"
+                                     :class="selected === 'Masih ragu' ? 'bg-deepNavy border-deepNavy text-white shadow-lg transform -translate-y-1' : 'bg-[#FDFBF7] border-gray-200 text-gray-500 hover:border-mutedGold'">
+                                    <div class="text-xl mb-1"><i class="fas fa-question-circle" :class="selected === 'Masih ragu' ? 'text-mutedGold' : 'text-gray-300'"></i></div>
+                                    <span class="text-sm font-serif font-bold">Ragu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative">
+                        <label class="block text-deepNavy font-bold mb-2 text-xs uppercase tracking-widest ml-1">Ucapan & Doa</label>
+                        <div class="relative">
+                            <div class="absolute top-4 left-4 pointer-events-none">
+                                <i class="fas fa-pen-fancy text-mutedGold/60 group-focus-within:text-deepNavy transition-colors duration-300"></i>
+                            </div>
+                            <textarea rows="5" 
+                                class="w-full pl-12 pr-4 py-4 bg-[#FDFBF7] border border-gray-200 rounded-lg focus:border-mutedGold focus:ring-1 focus:ring-mutedGold/50 outline-none transition-all duration-300 text-deepNavy placeholder-gray-400 resize-none font-serif leading-relaxed" 
+                                placeholder="Tuliskan harapan dan doa restu Anda di sini..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 my-4"></div>
+
+                    <div class="text-center">
+                        <button type="submit" class="group relative inline-flex items-center justify-center px-10 py-4 overflow-hidden font-serif font-medium tracking-tighter text-white bg-deepNavy rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 w-full md:w-auto">
+                            <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-mutedGold rounded-full group-hover:w-56 group-hover:h-56"></span>
+                            <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                            <span class="relative flex items-center gap-3 tracking-widest uppercase text-sm">
+                                Kirim Ucapan <i class="fas fa-paper-plane text-xs"></i>
+                            </span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-deepNavy text-center py-8 border-t border-mutedGold/30 mb-[60px] md:mb-0">
+        <div class="text-mutedGold font-script text-2xl mb-2">R & J</div>
+        <div class="flex justify-center gap-6 mb-4 text-white/50">
+            <a href="#" class="hover:text-mutedGold transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-mutedGold transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-mutedGold transition"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="text-white/40 text-sm font-sans">© 2026 Romeo & Juliet Wedding. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- 1. ALPINE JS Logic untuk Countdown ---
+        function countdown(targetDate) {
+            return {
+                days: '00',
+                hours: '00',
+                minutes: '00',
+                seconds: '00',
+                distance: 0,
+                target: new Date(targetDate).getTime(),
+                
+                start() {
+                    const updateTimer = () => {
+                        const now = new Date().getTime();
+                        this.distance = this.target - now;
+
+                        if (this.distance < 0) {
+                            this.days = '00';
+                            this.hours = '00';
+                            this.minutes = '00';
+                            this.seconds = '00';
+                        } else {
+                            this.days = String(Math.floor(this.distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                            this.hours = String(Math.floor((this.distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                            this.minutes = String(Math.floor((this.distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                            this.seconds = String(Math.floor((this.distance % (1000 * 60)) / 1000)).padStart(2, '0');
+                        }
+                    };
+                    updateTimer();
+                    setInterval(updateTimer, 1000);
+                }
+            }
+        }
+
+        // --- 2. GSAP Animations ---
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Animation (Load awal)
+            gsap.to(".hero-content", {
+                duration: 1.5,
+                y: 0,
+                opacity: 1,
+                ease: "power3.out",
+                delay: 0.5
+            });
+
+            // Section Title Animation
+            gsap.utils.toArray(".section-title").forEach(title => {
+                gsap.to(title, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: "top 80%",
+                    },
+                    duration: 1,
+                    opacity: 1,
+                    y: 0
+                });
+            });
+
+            // Couple Cards Animation (Kiri & Kanan)
+            gsap.to(".groom-card", {
+                scrollTrigger: {
+                    trigger: "#couple",
+                    start: "top 70%",
+                },
+                duration: 1.2,
+                opacity: 1,
+                x: 0,
+                ease: "back.out(1.7)"
+            });
+
+            gsap.to(".bride-card", {
+                scrollTrigger: {
+                    trigger: "#couple",
+                    start: "top 70%",
+                },
+                duration: 1.2,
+                opacity: 1,
+                x: 0,
+                ease: "back.out(1.7)",
+                delay: 0.2
+            });
+
+            // Event Text & Map
+            gsap.to(".event-text", {
+                scrollTrigger: { trigger: "#event", start: "top 75%" },
+                duration: 1,
+                opacity: 1,
+                x: 0
+            });
+            gsap.to(".event-map", {
+                scrollTrigger: { trigger: "#event", start: "top 75%" },
+                duration: 1,
+                opacity: 1,
+                scale: 1,
+                ease: "power2.out"
+            });
+
+            // Form Animation
+            gsap.to(".message-form", {
+                scrollTrigger: { trigger: "#message", start: "top 75%" },
+                duration: 1,
+                opacity: 1,
+                y: 0,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
